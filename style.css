@@ -1,0 +1,560 @@
+/* ========================================= */
+/* 1. Глобальные стили и переменные */
+/* ========================================= */
+
+:root {
+    --primary-color: #6c5ce7; /* Фиолетовый */
+    --secondary-color: #a29bfe; /* Светло-фиолетовый */
+    --background-color: #f0f0f5; /* Очень светлый фон */
+    --card-background: #ffffff; /* Белый фон карточек */
+    --text-color: #2d3436; /* Темный текст */
+    --link-color: #0984e3; /* Синяя ссылка */
+    --border-radius-small: 8px;
+    --border-radius-large: 25px;
+    --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--primary-color);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* ========================================= */
+/* 2. Шапка (Header) */
+/* ========================================= */
+
+header {
+    background-color: var(--primary-color);
+    padding: 15px 0;
+    box-shadow: var(--shadow-light);
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ИЗМЕНЕНИЯ ДЛЯ ЛОГОТИПА (Онлайн-библиотека) - СДЕЛАНО БОЛЬШЕ И БЕЛЕЕ */
+.logo a {
+    color: white; /* Цвет текста - БЕЛЫЙ */
+    text-decoration: none;
+    font-size: 2.2em; /* Увеличенный размер шрифта (было 1.8em) */
+    font-weight: 800; /* Более жирный шрифт (было 700) */
+    letter-spacing: -1px; /* Немного уплотняем текст */
+    transition: opacity 0.3s;
+}
+
+.logo a:hover {
+    opacity: 0.8;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: var(--border-radius-small);
+    transition: background-color 0.3s;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+/* ========================================= */
+/* 3. Основной контент (Main Content) */
+/* ========================================= */
+
+main {
+    padding-bottom: 50px; /* Отступ перед футером */
+}
+
+.card {
+    background-color: var(--card-background);
+    padding: 40px;
+    border-radius: var(--border-radius-large);
+    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.1); /* Легкая тень */
+    margin-bottom: 30px;
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.search-block {
+    text-align: center;
+    padding: 80px 0 50px;
+}
+
+.search-block h1 {
+    font-size: 2.5em;
+}
+
+.search-block p {
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.search-form {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--card-background);
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow-light);
+    padding: 10px;
+    align-items: center;
+}
+
+.search-input {
+    flex-grow: 1;
+    padding: 12px 20px;
+    border: none;
+    font-size: 1em;
+    outline: none;
+    border-radius: var(--border-radius-large);
+}
+
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: var(--border-radius-large);
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s, transform 0.1s;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    background-color: var(--secondary-color);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* ========================================= */
+/* 4. Каталог книг (Book Catalog) */
+/* ========================================= */
+
+.book-catalog {
+    display: grid;
+    /* Адаптивная сетка: 300px минимум для каждой колонки */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.book-card {
+    background-color: var(--card-background);
+    border-radius: var(--border-radius-large);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(108, 92, 231, 0.2);
+}
+
+.book-cover-wrapper {
+    height: 300px; /* Фиксированная высота обложки */
+    overflow: hidden;
+    position: relative; /* КЛЮЧЕВОЙ ЭЛЕМЕНТ для позиционирования аннотации */
+}
+
+.book-cover {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.5s;
+}
+
+.book-card:hover .book-cover {
+    transform: scale(1.05);
+}
+
+/* --- СТИЛИ АННОТАЦИИ (TOOLTIP) --- */
+
+.book-annotation {
+    /* Позиционирование поверх обложки */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20; /* Выше обложки */
+    
+    /* Визуальные стили */
+    background-color: rgba(0, 0, 0, 0.9); /* Темный полупрозрачный фон */
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+
+    /* Выравнивание содержимого по центру */
+    display: flex;
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    text-align: center;
+    
+    /* Состояние по умолчанию (СКРЫТО) */
+    opacity: 0; 
+    transform: translateY(10px); /* Начальное смещение для анимации */
+
+    /* Анимация перехода */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.annotation-content {
+    max-height: 100%;
+    overflow-y: auto; /* Добавляет скролл, если описание слишком длинное */
+}
+
+.book-annotation h4 {
+    color: var(--secondary-color); /* Светло-фиолетовый */
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.book-annotation p {
+    font-size: 0.95em;
+    margin-bottom: 15px;
+    color: #f0f0f5;
+}
+
+/* Стили для кнопки внутри аннотации */
+.btn-annotation {
+    display: inline-block;
+    padding: 8px 15px !important;
+    font-size: 0.9em !important;
+    background-color: var(--primary-color) !important; 
+    text-decoration: none;
+    color: white;
+    border-radius: var(--border-radius-large);
+}
+
+/* ЭФФЕКТ ПРИ НАВЕДЕНИИ (HOVER) */
+.book-cover-wrapper:hover .book-annotation {
+    opacity: 1; /* Полностью видима */
+    transform: translateY(0); /* Возвращается в исходное положение */
+}
+
+
+.book-info {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-title {
+    font-size: 1.25em;
+    margin-bottom: 5px;
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.book-author {
+    color: #636e72;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.book-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.book-actions .btn {
+    flex-grow: 1;
+    padding: 10px 15px;
+}
+
+/* ========================================= */
+/* 5. Рейтинг (Rating) */
+/* ========================================= */
+
+.rating-display {
+    margin-bottom: 10px;
+}
+
+.rating-stars-static {
+    font-size: 1.5em;
+    color: gold;
+    user-select: none;
+    margin-bottom: 5px;
+}
+
+/* Стили для интерактивных звезд (если они появятся в JS) */
+.rating-stars-interactive .star {
+    font-size: 1.5em;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.rating-stars-interactive .star:hover,
+.rating-stars-interactive .star.rated {
+    color: gold;
+}
+
+/* ========================================= */
+/* 6. Формы (Forms) */
+/* ========================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="number"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius-small);
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Стили для таблиц (Админ-панель) */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+    background-color: var(--card-background);
+    border-radius: var(--border-radius-small);
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+table th {
+    background-color: var(--secondary-color);
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table tbody tr:hover {
+    background-color: #fafafa;
+}
+
+/* ========================================= */
+/* 7. Модальное окно (Reservation Modal) */
+/* ========================================= */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none; /* По умолчанию скрыто */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--card-background);
+    padding: 30px;
+    border-radius: var(--border-radius-large);
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #aaa;
+    transition: color 0.2s;
+}
+
+.modal-close:hover {
+    color: var(--primary-color);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================= */
+/* 8. Подвал (Footer) */
+/* ========================================= */
+
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 40px 0 20px;
+    font-size: 0.9em;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 20px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-section h4 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.footer-section p, .footer-section ul, .footer-section li {
+    color: #f0f0f5;
+}
+
+/* ИЗМЕНЕНИЯ ДЛЯ БЫСТРЫХ ССЫЛОК В ФУТЕРЕ (белый цвет) */
+.footer-section ul li a {
+    color: white; /* Цвет ссылок - БЕЛЫЙ */
+    display: block;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: var(--secondary-color); /* При наведении - светло-фиолетовый */
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 10px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .nav-links {
+        margin-top: 15px;
+    }
+    .nav-links li {
+        margin-left: 0;
+        margin-right: 15px;
+    }
+    .search-form {
+        flex-direction: column;
+        padding: 0;
+        box-shadow: none;
+    }
+    .search-input {
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: var(--border-radius-large);
+    }
+    .search-form .btn {
+        width: 100%;
+        margin-top: 10px;
+        border-radius: var(--border-radius-large);
+    }
+    .card {
+        padding: 20px;
+    }
+    .book-catalog {
+        grid-template-columns: 1fr; /* Одна колонка на мобильных */
+    }
+    .footer-content {
+        flex-direction: column;
+    }
+}
